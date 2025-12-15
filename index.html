@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="./src/style.css">
+    <title>Title</title>
+</head>
+
+<body>
+    <!-- 배경: 하늘색→흰색 + 그레인 -->
+    <div id="bg" aria-hidden="true"></div>
+
+    <!-- 첫 화면 : 봉투 -->
+    <section id="intro" class="intro" aria-label="envelope-intro">
+        <img id="envelopeClosed" class="env env-closed" src="./images/envelope_closed.png" alt="" />
+        <img id="envelopeOpen" class="env env-open" src="./images/envelope_open.png" alt="" />
+        <img class="bouquet" src="/images/fiower.png" alt="">
+        <p class="intro-hint">tap</p>
+    </section>
+
+    <!-- 메인 -->
+    <main id="content" class="wrap hidden">
+        <section id="gallery" class="gallery" aria-label="photos"></section>
+        <section class="endcap" aria-hidden="true">
+            <div class="ending" id="ending">
+                <img class="envelope" src="/images/envelope_open.png" alt="">
+                <div class="gift">
+                    <!-- 목도리(나중에 파일 넣기) -->
+                    <img class="scarf" src="/images/scarf.jpg" alt="">
+                </div>
+        </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

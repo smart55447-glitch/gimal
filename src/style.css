@@ -1,0 +1,530 @@
+:root {
+    --sky: #AFCFFF;
+    --sky2: #DCEBFF;
+    --paper: #FFFEFA;
+    --ink: rgba(20, 30, 50, 0.72);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+    background: transparent;
+    background: var(--paper);
+
+}
+
+/* 배경: 하늘→흰 */
+#bg {
+    position: fixed;
+    inset: 0;
+    z-index: -999;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--sky2) 30%, var(--paper) 100%);
+}
+
+/* 그레인 */
+#bg::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -998;
+    opacity: 0.18;
+    mix-blend-mode: multiply;
+    background-image:
+        radial-gradient(circle at 15% 25%, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px),
+        radial-gradient(circle at 65% 55%, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px),
+        radial-gradient(circle at 40% 85%, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px);
+    background-size: 3px 3px, 4px 4px, 5px 5px;
+    filter: blur(0.2px);
+}
+
+/* ===== INTRO (봉투) ===== */
+.intro {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+}
+
+.env {
+    width: min(380px, 86vw);
+    position: absolute;
+    transition: opacity 800ms ease, transform 800ms ease;
+    filter: drop-shadow(0 24px 60px rgba(20, 30, 50, 0.18));
+}
+
+.env-open {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.intro.open .env-closed {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.intro.open .env-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro-hint {
+    position: absolute;
+    bottom: 42px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    opacity: 0.55;
+}
+
+/* 메인 감추기 */
+.hidden {
+    display: none;
+}
+
+.wrap {
+    width: 100%;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+    width: min(760px, 92vw);
+    margin: 0 auto;
+    padding: 12vh 0 18vh;
+    display: flex;
+    flex-direction: column;
+    gap: 16vh;
+}
+
+/* 스프레드(포스터 한 장) */
+.spread {
+    position: relative;
+    width: 100%;
+    height: 82vh;
+    min-height: 560px;
+}
+
+/* 상단 헤더 */
+.headline {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 0.10em;
+    opacity: 0.55;
+    user-select: none;
+}
+
+/* 태그(숫자) */
+.tag {
+    position: absolute;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    letter-spacing: 0.10em;
+    color: rgba(20, 30, 50, 0.78);
+    background: rgba(255, 255, 255, 0.74);
+    box-shadow: 0 10px 24px rgba(20, 30, 50, 0.10);
+    user-select: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 900ms ease, transform 900ms ease;
+}
+
+/* 필름 프레임 */
+.film {
+    position: absolute;
+
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 55px rgba(20, 30, 50, 0.14);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.film .mat {
+    position: absolute;
+    inset: 14px 14px 44px 14px;
+    /* 아래 여백 크게 */
+
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) inset;
+}
+
+.film img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(0.98) saturate(0.92) brightness(1.05);
+}
+
+.film .stamp {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    opacity: 0.62;
+    user-select: none;
+}
+
+/* 아주 약한 필름 노이즈 */
+.film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.08) 0 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.06) 0 1px, transparent 2px);
+    mix-blend-mode: multiply;
+}
+
+/* 등장 */
+.spread.is-visible .film,
+.spread.is-visible .tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 엔딩 */
+.endcap {
+    height: 70vh;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0) 0%, var(--paper) 55%, var(--paper) 100%);
+}
+
+.endcap {
+    min-height: 120vh;
+    display: grid;
+    place-items: end center;
+    padding: 8vh 0 10vh;
+}
+
+.ending {
+    position: relative;
+    width: min(92vw, 520px);
+    aspect-ratio: 4 / 5;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ending.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.envelope {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .22));
+}
+
+.gift {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    width: 58%;
+    aspect-ratio: 3 / 4;
+
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, .18);
+    padding: 10px;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    pointer-events: none;
+}
+
+.scarf {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    display: block;
+    filter: grayscale(.25) contrast(1.05);
+}
+
+/* ===== SCARF CLICK OVERLAY ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(10, 14, 22, 0.35);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+}
+
+.overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay-card {
+    width: min(520px, 92vw);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .22);
+    overflow: hidden;
+    position: relative;
+}
+
+.overlay-img {
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 6px auto 0;
+
+    opacity: .62;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+}
+
+/* 상단 라벨: 포스터 느낌(숫자/컬렉션) */
+.overlay-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    opacity: .62;
+    user-select: none;
+}
+
+.overlay-body {
+    padding: 18px 16px 16px;
+    color: rgba(20, 30, 50, 0.82);
+    text-align: center;
+
+}
+
+
+/* 닫기 */
+.overlay-play {
+    width: 100%;
+    border: none;
+    background: rgba(175, 207, 255, .35);
+    padding: 12px 14px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    cursor: pointer;
+    opacity: .85;
+}
+
+/* ===== INTRO: 봉투 + 꽃다발 겹치기 ===== */
+.bouquet {
+    position: absolute;
+    width: min(320px, 72vw);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -52%) rotate(-6deg);
+    opacity: 0;
+    filter: drop-shadow(0 26px 70px rgba(20, 30, 50, 0.22));
+    pointer-events: none;
+}
+
+/* 봉투보다 살짝 위/앞 */
+.env {
+    z-index: 2;
+}
+
+.bouquet {
+    z-index: 3;
+}
+
+/* 열리기 전엔 살짝 숨기고, 열리면 같이 ‘정리되듯’ 들어가게 */
+.intro .bouquet {
+    transition: transform 900ms ease, opacity 900ms ease;
+}
+
+.intro.open .bouquet {
+    transform: translate(-50%, -58%) rotate(-2deg) scale(0.98);
+    opacity: 0.98;
+}
+
+
+
+/* ===== FILM CAPTION (노래 멘트) ===== */
+.caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: -18px;
+    /* 필름 밖으로 살짝 내려서 '메모' 느낌 */
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(20, 30, 50, .72);
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+/* ===== CAPTION EDIT OVERLAY ===== */
+.capOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(10, 14, 22, .35);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+}
+
+.capOverlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.capCard {
+    width: min(520px, 92vw);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .88);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .22);
+    overflow: hidden;
+}
+
+.capHead {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    opacity: .62;
+    user-select: none;
+}
+
+.capBody {
+    padding: 14px 16px 16px;
+}
+
+.capBody label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: .08em;
+    opacity: .68;
+    margin: 10px 0 6px;
+}
+
+.capBody input {
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, .10);
+    background: rgba(255, 255, 255, .80);
+    outline: none;
+    font-size: 14px;
+}
+
+.capBtns {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 16px;
+}
+
+.capBtns button {
+    flex: 1;
+    border: 1px solid rgba(0, 0, 0, .10);
+    background: rgba(175, 207, 255, .30);
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-size: 12px;
+    letter-spacing: .12em;
+    cursor: pointer;
+}
+
+.capBtns button.secondary {
+    background: rgba(255, 255, 255, .70);
+}
+
+.scarf-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 6vh;
+    /* 화면 기준 위치 */
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: .28em;
+    opacity: .55;
+    user-select: none;
+    pointer-events: none;
+    animation: tapFade 2.4s ease-in-out infinite;
+}
+
+/* 시작 화면과 동일한 애니메이션 */
+@keyframes tapFade {
+    0% {
+        opacity: .25;
+    }
+
+    50% {
+        opacity: .6;
+    }
+
+    100% {
+        opacity: .25;
+    }
+}
+
+/* ===== SNOW ===== */
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.snow span {
+    position: absolute;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, .9);
+    border-radius: 50%;
+    opacity: .85;
+    filter: blur(.2px);
+    animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
