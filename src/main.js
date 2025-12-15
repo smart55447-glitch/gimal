@@ -29,8 +29,8 @@ const SPREADS = [
             { text: "01", x: 86, y: 58 },
         ],
         films: [
-            { src: "/images/01_bouquet.jpg", metaL: "12.19", metaR: "01", x: 52, y: 28, w: 42, h: 54, r: 8 },
-            { src: "/images/02_snowbear.jpg", metaL: "01.XX", metaR: "02", x: 10, y: 40, w: 38, h: 50, r: -6 },
+            { src: "./images/01_bouquet.jpg", metaL: "12.19", metaR: "01", x: 52, y: 28, w: 42, h: 54, r: 8 },
+            { src: "./images/02_snowbear.jpg", metaL: "01.XX", metaR: "02", x: 10, y: 40, w: 38, h: 50, r: -6 },
         ]
     },
     {
@@ -40,8 +40,8 @@ const SPREADS = [
             { text: "03", x: 84, y: 18 },
         ],
         films: [
-            { src: "/images/03_friedrice.jpg", metaL: "02.XX", metaR: "03", x: 10, y: 30, w: 40, h: 50, r: -7 },
-            { src: "/images/04_tteokbokki.jpg", metaL: "02.XX", metaR: "04", x: 54, y: 38, w: 42, h: 54, r: 6 },
+            { src: "./images/03_friedrice.jpg", metaL: "02.XX", metaR: "03", x: 10, y: 30, w: 40, h: 50, r: -7 },
+            { src: "./images/04_tteokbokki.jpg", metaL: "02.XX", metaR: "04", x: 54, y: 38, w: 42, h: 54, r: 6 },
         ]
     },
     {
@@ -51,7 +51,7 @@ const SPREADS = [
             { text: "05", x: 84, y: 22 },
         ],
         films: [
-            { src: "/images/05_saranghae.jpg", metaL: "12:19", metaR: "05", x: 26, y: 30, w: 46, h: 56, r: -4 },
+            { src: "./images/05_saranghae.jpg", metaL: "12:19", metaR: "05", x: 26, y: 30, w: 46, h: 56, r: -4 },
         ]
 
 
@@ -65,8 +65,8 @@ const SPREADS = [
             { text: "06", x: 82, y: 62 },
         ],
         films: [
-            { src: "/images/06.jpg", metaL: "01:28", metaR: "06", x: 50, y: 26, w: 42, h: 54, r: 6 },
-            { src: "/images/07.jpg", metaL: "DINNER", metaR: "07", x: 8, y: 38, w: 40, h: 52, r: -7 },
+            { src: "./images/06.jpg", metaL: "01:28", metaR: "06", x: 50, y: 26, w: 42, h: 54, r: 6 },
+            { src: "./images/07.jpg", metaL: "DINNER", metaR: "07", x: 8, y: 38, w: 40, h: 52, r: -7 },
         ]
     },
     {
@@ -76,8 +76,8 @@ const SPREADS = [
             { text: "08", x: 86, y: 24 },
         ],
         films: [
-            { src: "/images/08.jpg", metaL: "NIGHT", metaR: "08", x: 12, y: 28, w: 42, h: 56, r: -5 },
-            { src: "/images/09.jpg", metaL: "DINNER", metaR: "09", x: 54, y: 36, w: 42, h: 54, r: 6 },
+            { src: "./images/08.jpg", metaL: "NIGHT", metaR: "08", x: 12, y: 28, w: 42, h: 56, r: -5 },
+            { src: "./images/09.jpg", metaL: "DINNER", metaR: "09", x: 54, y: 36, w: 42, h: 54, r: 6 },
         ]
     },
     {
@@ -87,7 +87,7 @@ const SPREADS = [
             { text: "10", x: 80, y: 22 },
         ],
         films: [
-            { src: "/images/10.jpg", metaL: "LUCKY", metaR: "10", x: 26, y: 30, w: 46, h: 56, r: -4 }
+            { src: "./images/10.jpg", metaL: "LUCKY", metaR: "10", x: 26, y: 30, w: 46, h: 56, r: -4 }
         ]
     }
     ,
@@ -98,8 +98,8 @@ const SPREADS = [
             { text: "11", x: 86, y: 58 },
         ],
         films: [
-            { src: "/images/11.jpg", metaL: "DINNER", metaR: "11", x: 52, y: 28, w: 42, h: 54, r: 7 },
-            { src: "/images/12.jpg", metaL: "DINNER", metaR: "12", x: 10, y: 40, w: 38, h: 50, r: -6 },
+            { src: "./images/11.jpg", metaL: "DINNER", metaR: "11", x: 52, y: 28, w: 42, h: 54, r: 7 },
+            { src: "./images/12.jpg", metaL: "DINNER", metaR: "12", x: 10, y: 40, w: 38, h: 50, r: -6 },
         ]
     }
 ];
